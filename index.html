@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Bilimsel iddialar için 5.183 makale üzerinde beş arama yönteminin karşılaştırması.">
+  <title>SciFact Lab — İddiadan araştırmaya</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<aside class="sidebar">
+  <a class="brand" href="#search" aria-label="SciFact Lab ana sayfa"><span class="brandmark">s<span>f</span></span><span>SciFact <b>Lab.</b><small>RESEARCH EXPLORER</small></span></a>
+  <p class="nav-caption">ÇALIŞMA ALANI</p>
+  <nav aria-label="Ana menü">
+    <a href="#search" data-route="search"><span aria-hidden="true">⌕</span> Makale keşfet <i>01</i></a>
+    <a href="#experiments" data-route="experiments"><span aria-hidden="true">▥</span> Deney sonuçları <i>02</i></a>
+    <a href="#compare" data-route="compare"><span aria-hidden="true">⇄</span> Yöntemleri karşılaştır <i>03</i></a>
+    <a href="#saved" data-route="saved"><span aria-hidden="true">◇</span> Kaydedilenler <i id="saved-count">0</i></a>
+    <a href="#about" data-route="about"><span aria-hidden="true">ⓘ</span> Nasıl çalışır? <i>04</i></a>
+  </nav>
+  <div class="sidebar-bottom"><div class="collection-icon">▤</div><strong>Makale koleksiyonu</strong><p>SciFact · BEIR veri seti<br>Bilimsel makale başlıkları ve özetleri</p><a href="https://github.com/beir-cellar/beir" target="_blank" rel="noopener noreferrer">Veri kaynağını incele ↗</a></div>
+  <div class="course">DOĞAL DİL İŞLEME PROJESİ</div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><span class="breadcrumb">Çalışma alanı <span>/</span> <b id="crumb">Makale keşfet</b></span><div class="collection-pill"><span></span> 5.183 makale</div></header>
+  <main id="main" tabindex="-1">
+    <section id="view-search" class="view">
+      <div class="hero"><div><p class="eyebrow"><span></span> SCIFACT · BİLGİ ERİŞİMİ</p><h1>Bilimsel iddialar için<br><em>makale arama</em></h1><p class="lead">İngilizce bir iddia girin. Sistem, SciFact koleksiyonundaki başlıkları ve özetleri tarayarak ilgili makaleleri sıralar.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="paper paper-back"><span>RESEARCH NOTE</span><i></i><i></i><i></i></div><div class="paper paper-front"><span>RELATED PAPER</span><b>SciFact<br>Abstract</b><i></i><i></i><div class="paper-chart"><i></i><i></i><i></i><i></i><i></i></div></div><div class="spark">✳</div></div></div>
+      <form id="search-form" class="search-panel">
+        <label for="query">Ne araştırmak istiyorsun?</label>
+        <div class="input-row"><textarea id="query" maxlength="2000" rows="2" placeholder="Örn. Vitamin D deficiency is associated with cardiovascular disease." required></textarea><button class="primary" id="search-button" type="submit">Makaleleri bul <span aria-hidden="true">↗</span></button></div>
+        <div class="search-settings"><div><label for="method">Arama yöntemi</label><select id="method"><option value="bm25">BM25 · Kelime eşleşmesi</option></select></div><span class="input-hint">EN <span>İngilizce bir iddia yaz</span></span></div>
+      </form>
+      <div class="try-row"><span>Bir örnek dene</span><button type="button" class="example" data-query="Vitamin D deficiency is associated with cardiovascular disease.">D vitamini & kalp sağlığı ↗</button><button type="button" class="example" data-query="Exercise improves cognitive function.">Egzersiz & bilişsel işlev ↗</button><button type="button" class="example" data-query="Antibiotic resistance is associated with bacterial evolution.">Antibiyotik direnci ↗</button></div>
+      <p id="search-status" class="status" role="status" aria-live="polite">Koleksiyon yükleniyor…</p>
+      <div id="search-results" hidden><div class="section-head"><div><p class="eyebrow">LİTERATÜRÜ KEŞFET</p><h2>İlgili makaleler <span id="result-count"></span></h2></div><div class="result-actions"><label for="limit" class="sr-only">Gösterilecek sonuç sayısı</label><select id="limit"><option value="5">İlk 5 sonuç</option><option value="10">İlk 10 sonuç</option><option value="20">İlk 20 sonuç</option></select><button class="outline" id="export-results">JSON indir ↓</button></div></div><p id="result-context" class="muted"></p><div id="result-list"></div></div>
+      <div id="search-intro"><div class="stats-strip"><div><strong>5.183</strong><span>bilimsel makale</span></div><div><strong>300</strong><span>test iddiası</span></div><div><strong>5</strong><span>karşılaştırılan yöntem</span></div><a href="#experiments">Deneyin sonuçlarını<br>keşfet <span>↗</span></a></div><div class="section-head"><h2>Arama adımları</h2><span class="muted"></span></div><div class="steps"><article><span>01 / İFADE ET</span><h3>Sorunu netleştir.</h3><p>Araştırmak istediğin ilişkiyi kısa, İngilizce bir bilimsel cümleyle yaz.</p></article><article><span>02 / KEŞFET</span><h3>İlgili çalışmaları bul.</h3><p>Sistem makale başlıklarını ve özetlerini tarar, sonuçları ilgililiğe göre sıralar.</p></article><article><span>03 / İNCELE</span><h3>Özeti oku, derinleş.</h3><p>Makaleleri kaydet veya başlıklarını Google Scholar'da arayarak araştırmana devam et.</p></article></div></div>
+      <div class="notice"><span aria-hidden="true">ⓘ</span><p><b>İlgili makale, doğrulanmış iddia demek değildir.</b> Bu araç literatür bulmaya yardımcı olur. Sonuçlar iddiayı destekleyen, sorgulayan veya aynı konuyu ele alan çalışmalar olabilir.</p></div>
+    </section>
+    <section id="view-experiments" class="view" hidden><p class="eyebrow">TEST KÜMESİ</p><h1>Yöntemlerin <em>başarımı</em></h1><p class="lead">Aynı 300 iddia. Aynı 5.183 makale. Beş farklı yaklaşım.<br>Aşağıdaki sonuçlar tamamlanan deneyden alınmıştır.</p><div id="experiment-content"></div><a class="outline download-report" href="sonuc-raporu.pdf" download>Deney raporunu indir · PDF ↓</a></section>
+    <section id="view-compare" class="view" hidden><p class="eyebrow">AYNI İDDİA, FARKLI SIRALAMALAR</p><h1>Sıralama <em>karşılaştırması</em></h1><p class="lead">300 test iddiasından birini seç, iki yöntemin ilk beş makalesini yan yana incele.</p><div class="notice"><span>ⓘ</span><p>Bu bölüm tamamlanan deneyin kayıtlı sonuçlarını gösterir. Yeşil etiket, makalenin veri setinde ilgili olarak işaretlendiğini belirtir.</p></div><div class="compare-controls"><label for="claim-filter">İddialarda ara<input id="claim-filter" placeholder="Örn. vitamin, cancer, exercise"></label><label for="claim">Test iddiası<select id="claim"></select></label><div class="method-pair"><label for="compare-left">Sol yöntem<select id="compare-left"></select></label><label for="compare-right">Sağ yöntem<select id="compare-right"></select></label></div></div><p id="comparison-status" role="status"></p><div id="comparison" class="comparison"></div></section>
+    <section id="view-saved" class="view" hidden><p class="eyebrow">KENDİ OKUMA LİSTEN</p><h1>Okuma <em>listesi</em></h1><p class="lead">Kaydettiğin makaleler bu tarayıcıda saklanır.</p><div id="saved-list"></div></section>
+    <section id="view-about" class="view" hidden><p class="eyebrow">PROJENİN ARKASINDA</p><h1>Veri ve <em>yöntemler</em></h1><p class="lead">SciFact Lab, bilimsel iddialarla ilgili makaleleri bulma yöntemlerini karşılaştıran bir doğal dil işleme projesidir.</p><div class="about-grid"><article class="surface"><span class="small-tag">01 · KELİMELER</span><h2>BM25</h2><p>İddiadaki kelimelerin makalede ne kadar geçtiğine, ne kadar ayırt edici olduğuna ve metnin uzunluğuna bakar. HTML sürümünde bu arama tarayıcında çalışır.</p></article><article class="surface"><span class="small-tag">02 · ANLAM</span><h2>MiniLM & BGE</h2><p>İddiayı ve makaleleri sayısal temsillere dönüştürür. Benzer anlamlı ifadeleri aynı kelimeleri kullanmasalar da bulmaya çalışır.</p></article><article class="surface"><span class="small-tag">03 · BİRLEŞTİRME</span><h2>Hibrit RRF</h2><p>BM25 ve BGE sıralamalarını birleştirir. İki yöntemin üst sıralarda bulduğu makaleleri öne taşır.</p></article><article class="surface"><span class="small-tag">04 · YAKINDAN OKUMA</span><h2>Yeniden sıralama</h2><p>Hibrit aramanın ilk 20 adayını iddiayla birlikte değerlendirerek yeniden sıralar. Daha fazla işlem, her zaman daha yüksek başarı getirmez.</p></article></div><div class="surface prose"><h2>Değerlendirme ölçütü</h2><p>Temel ölçü Recall@5: veri setinde ilgili olarak işaretlenen makalelerin ne kadarının ilk beş sonuçta bulunduğu. Bir iddianın iki ilgili makalesinden biri ilk beşteyse o iddia için Recall@5 %50'dir. Tablodaki değer, 300 iddianın ortalamasıdır.</p><p>Parametreler 163 geliştirme iddiasında seçildi. Test verisi parametre seçmek için kullanılmadı. Hazır modeller kullanıldı; model ağırlıkları yeniden eğitilmedi.</p><h3>Bu sitede neler çalışıyor?</h3><p id="mode-description">HTML sürümünde serbest metinle BM25 araması ve beş yöntemin kayıtlı deney karşılaştırması bulunur. Yerel Python sunucusuyla açıldığında beş yöntemin tamamı yeni iddialarda canlı çalışır.</p><h3>Sınırlar</h3><p>Koleksiyon ve modeller İngilizcedir. Türkçe sorgular için ölçülmüş başarı sunulmaz. Sistem internetin tamamını taramaz. SciFact ilgililik etiketleri, iddianın doğruluğuna ilişkin otomatik bir karar değildir.</p><div class="source-links"><a href="https://github.com/beir-cellar/beir" target="_blank" rel="noopener noreferrer">BEIR veri kaynağı ↗</a><a href="https://github.com/allenai/scifact" target="_blank" rel="noopener noreferrer">SciFact projesi ↗</a><a href="sonuc-raporu.pdf" download>Proje raporu ↓</a></div></div></section>
+  </main>
+  <footer><span class="footer-brand">SciFact <b>Lab.</b></span><span>Merakla başlar. Araştırmayla ilerler.</span><span>NLP · Dönem projesi</span></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
